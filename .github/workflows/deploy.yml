@@ -3,8 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '30 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,26 +18,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the portfolio source
+      - name: Check out the repository
         uses: actions/checkout@v4
-        with:
-          repository: dirtymangotini-byte/mango-portfolio
-          ref: main
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build blog data and feeds
+      - name: Build blog data
         run: node scripts/build-blog.mjs
 
       - name: Build
